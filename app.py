@@ -1,4 +1,4 @@
-# this is code from google
+# this is code from gulgul
 from flask import Flask
 
 app = Flask(__name__)
