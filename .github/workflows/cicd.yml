@@ -12,6 +12,7 @@ jobs:
   
   
   build:
+    needs: [code]
     runs-on: ubuntu-latest
     steps:
       - name: build the Code
@@ -19,6 +20,7 @@ jobs:
   
   
   test:
+    needs: [build]
     runs-on: ubuntu-latest
     steps:
       - name: test the Code
@@ -26,6 +28,7 @@ jobs:
   
   
   deploy:
+    needs: [build,test]
     runs-on: ubuntu-latest
     steps:
       - name: deploy the Code
